@@ -1,0 +1,161 @@
+mysql> use ecomuserms
+Database changed
+mysql> show tables;
++----------------------+
+| Tables_in_ecomuserms |
++----------------------+
+| credential           |
+| user                 |
++----------------------+
+2 rows in set (0.01 sec)
+
+mysql> select * from users;
+ERROR 1146 (42S02): Table 'ecomuserms.users' doesn't exist
+mysql> select * from user;
++---------+----------------------+------------+-----------+------------+
+| user_id | email                | first_name | last_name | phone      |
++---------+----------------------+------------+-----------+------------+
+|       1 | ravi.kumar@gmail.com | Ravi       | Kumar     | 9876543210 |
+|       2 | sneha@gmail.com      | Sneha      | Reddy     | 9123456780 |
+|       3 | arjun@gmail.com      | Arjun      | Varma     | 9988776655 |
+|       4 | meena@gmail.com      | Meena      | Sharma    | 9090909090 |
+|       5 | karthik@gmail.com    | Karthik    | Rao       | 9345678901 |
++---------+----------------------+------------+-----------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from credential;
++---------------+-------------+------------+---------------+---------+
+| credential_id | password    | role       | username      | user_id |
++---------------+-------------+------------+---------------+---------+
+|             1 | ravi@123    | ROLE_USER  | ravi123       |       1 |
+|             2 | admin@123   | ROLE_ADMIN | sneha_admin   |       2 |
+|             3 | arjun@123   | ROLE_USER  | arjunv        |       3 |
+|             4 | meena@123   | ROLE_USER  | meenash       |       4 |
+|             5 | karthik@123 | ROLE_ADMIN | karthik_admin |       5 |
++---------------+-------------+------------+---------------+---------+
+5 rows in set (0.00 sec)
+
+mysql> use ecomproductms
+Database changed
+mysql> show tables;
++-------------------------+
+| Tables_in_ecomproductms |
++-------------------------+
+| products                |
++-------------------------+
+1 row in set (0.00 sec)
+
+mysql> select * from products;
++----+----------------------------+----------------------------+------------+----------+-------+
+| id | created_at                 | description                | name       | price    | stock |
++----+----------------------------+----------------------------+------------+----------+-------+
+|  1 | 2026-02-19 15:45:20.979847 | Dell Inspiron 15           | Laptop     | 55000.00 |    10 |
+|  2 | 2026-02-19 15:45:46.315592 | Samsung Galaxy S23         | Smartphone | 75000.00 |    25 |
+|  3 | 2026-02-19 15:46:00.007927 | Sony Wireless Headphones   | Headphones |  5999.00 |    40 |
+|  4 | 2026-02-19 15:46:19.240309 | Mechanical Gaming Keyboard | Keyboard   |  2499.00 |    30 |
+|  5 | 2026-02-19 15:46:33.913888 | LG 24-inch Full HD         | Monitor    | 12999.00 |    15 |
++----+----------------------------+----------------------------+------------+----------+-------+
+5 rows in set (0.00 sec)
+
+mysql> use ecomcartms
+Database changed
+mysql> show tables;
++----------------------+
+| Tables_in_ecomcartms |
++----------------------+
+| cart_items           |
++----------------------+
+1 row in set (0.00 sec)
+
+mysql> select * from cart_items;
++----+---------+------------+----------+---------+----------------------------+
+| id | adde_at | product_id | quantity | user_id | added_at                   |
++----+---------+------------+----------+---------+----------------------------+
+|  4 | NULL    |          1 |        1 |       2 | 2026-02-20 18:26:04.722684 |
+|  5 | NULL    |          4 |        2 |       2 | 2026-02-20 18:26:25.569032 |
+|  8 | NULL    |          3 |        6 |       4 | 2026-02-20 18:27:33.523138 |
++----+---------+------------+----------+---------+----------------------------+
+3 rows in set (0.00 sec)
+
+mysql> use ecomorderms
+Database changed
+mysql> show tables;
++-----------------------+
+| Tables_in_ecomorderms |
++-----------------------+
+| order_items           |
+| orders                |
++-----------------------+
+2 rows in set (0.00 sec)
+
+mysql> select * from order_items;
++----+----------+------------+----------+----------+
+| id | price    | product_id | quantity | order_id |
++----+----------+------------+----------+----------+
+|  1 | 55000.00 |          1 |        5 |        1 |
+|  2 |  5999.00 |          3 |        4 |        1 |
++----+----------+------------+----------+----------+
+2 rows in set (0.00 sec)
+
+mysql> select * from orders;
++----+----------------------------+-----------+-------------+---------+
+| id | palced_at                  | status    | total_price | user_id |
++----+----------------------------+-----------+-------------+---------+
+|  1 | 2026-02-20 18:36:31.326449 | DELIVERED |   298996.00 |       1 |
++----+----------------------------+-----------+-------------+---------+
+1 row in set (0.00 sec)
+
+mysql> use ecompaymentms
+Database changed
+mysql> show tables;
++-------------------------+
+| Tables_in_ecompaymentms |
++-------------------------+
+| payments                |
++-------------------------+
+1 row in set (0.00 sec)
+
+mysql> select * from payments;
++----+-----------+----------+----------------------------+---------+---------+
+| id | amount    | order_id | payment_time               | status  | user_id |
++----+-----------+----------+----------------------------+---------+---------+
+|  1 | 298996.00 |        1 | 2026-02-20 19:22:15.279473 | SUCCESS |       1 |
++----+-----------+----------+----------------------------+---------+---------+
+1 row in set (0.00 sec)
+
+mysql> use ecomshippingms
+Database changed
+mysql> show tables;
++--------------------------+
+| Tables_in_ecomshippingms |
++--------------------------+
+| shipping_info            |
++--------------------------+
+1 row in set (0.00 sec)
+
+mysql> select * from shipping_info;
++----+---------+----------------------------+----------+----------------------------+-----------------+-----------+
+| id | carrier | delivery_date              | order_id | shipped_at                 | shipping_method | status    |
++----+---------+----------------------------+----------+----------------------------+-----------------+-----------+
+|  1 | FedEx   | 2026-02-20 19:29:42.391998 |        1 | 2026-02-20 19:29:18.317752 | Next-Day        | DELIVERED |
++----+---------+----------------------------+----------+----------------------------+-----------------+-----------+
+1 row in set (0.00 sec)
+
+mysql> use ecomfavouritems
+Database changed
+mysql> show tables;
++---------------------------+
+| Tables_in_ecomfavouritems |
++---------------------------+
+| favourites                |
++---------------------------+
+1 row in set (0.00 sec)
+
+mysql> select * from favourites;
++----+----------------------------+------------+---------+
+| id | added_at                   | product_id | user_id |
++----+----------------------------+------------+---------+
+|  1 | 2026-02-20 19:32:49.122943 |          5 |       2 |
+|  2 | 2026-02-20 19:34:56.076002 |          2 |       2 |
++----+----------------------------+------------+---------+
+2 rows in set (0.00 sec)
